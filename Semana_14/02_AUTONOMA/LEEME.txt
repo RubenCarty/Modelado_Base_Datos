@@ -1,0 +1,6 @@
+BASE: IntegraMarket_S12_Autonomo
+1. En SSMS ejecutar 01_crear_BD.sql
+2. Ejecutar 02_cargar_BD_sin_importar_CSV.sql (carga automática, sin importar CSV).
+3. Los cinco CSV contienen los mismos datos, para practicar importación si se desea.
+4. Fechas de pedidos incluyen 2025 y 2026; hay clientes sin pedidos y productos sin ventas.
+5. Para ejercicios de 90 días, usar GETDATE() como indica la guía. Los resultados varían con la fecha real.

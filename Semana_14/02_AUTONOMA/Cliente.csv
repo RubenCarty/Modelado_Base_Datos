@@ -1,0 +1,61 @@
+﻿idCliente,nombre,apellido,ciudad,correo,fechaRegistro
+1,Valeria,Quispe,Piura,cliente001@correo.pe,2025-06-08
+2,Andrés,Mendoza,Huancayo,cliente002@correo.pe,2026-11-15
+3,Camila,Rojas,Tacna,cliente003@correo.pe,2024-04-22
+4,Raúl,Vargas,Lima,cliente004@correo.pe,2025-09-02
+5,Patricia,Salazar,Cusco,cliente005@correo.pe,2026-02-09
+6,Daniel,Pérez,Arequipa,cliente006@correo.pe,2024-07-16
+7,Ana,Flores,Trujillo,cliente007@correo.pe,2025-12-23
+8,Luis,Ramírez,Piura,cliente008@correo.pe,2026-05-03
+9,María,Torres,Huancayo,cliente009@correo.pe,2024-10-10
+10,Pedro,García,Tacna,cliente010@correo.pe,2025-03-17
+11,Lucía,Quispe,Lima,cliente011@correo.pe,2026-08-24
+12,Carlos,Mendoza,Cusco,cliente012@correo.pe,2024-01-04
+13,  Elena  ,Rojas,Arequipa,cliente013@correo.pe,2025-06-11
+14,Jorge,Vargas,Trujillo,cliente014@correo.pe,2026-11-18
+15,Rosa,Salazar,Piura,cliente015@correo.pe,2024-04-25
+16,Diego,Pérez,Huancayo,cliente016@correo.pe,2025-09-05
+17,Sofía,Flores, Tacna ,cliente017@correo.pe,2026-02-12
+18,Miguel,Ramírez,Lima,cliente018@correo.pe,2024-07-19
+19,Paola,Torres,Cusco,cliente019@correo.pe,2025-12-26
+20,José,García,Arequipa,cliente020@correo.pe,2026-05-06
+21,Valeria,Quispe,Trujillo,cliente021@correo.pe,2024-10-13
+22,Andrés,Mendoza,Piura,cliente022@correo.pe,2025-03-20
+23,Camila,Rojas,Huancayo,cliente023@correo.pe,2026-08-27
+24,Raúl,Vargas,Tacna,cliente024@correo.pe,2024-01-07
+25,Patricia,Salazar,Lima,cliente025@correo.pe,2025-06-14
+26,  Daniel  ,Pérez,Cusco,cliente026@correo.pe,2026-11-21
+27,Ana,Flores,Arequipa,cliente027@correo.pe,2024-04-01
+28,Luis,Ramírez,Trujillo,cliente028@correo.pe,2025-09-08
+29,María,Torres,Piura,cliente029@correo.pe,2026-02-15
+30,Pedro,García,Huancayo,cliente030@correo.pe,2024-07-22
+31,Lucía,Quispe,Tacna,cliente031@correo.pe,2025-12-02
+32,Carlos,Mendoza,Lima,cliente032@correo.pe,2026-05-09
+33,Elena,Rojas,Cusco,cliente033@correo.pe,2024-10-16
+34,Jorge,Vargas, Arequipa ,cliente034@correo.pe,2025-03-23
+35,Rosa,Salazar,Trujillo,cliente035@correo.pe,2026-08-03
+36,Diego,Pérez,Piura,cliente036@correo.pe,2024-01-10
+37,Sofía,Flores,Huancayo,cliente037@correo.pe,2025-06-17
+38,Miguel,Ramírez,Tacna,cliente038@correo.pe,2026-11-24
+39,  Paola  ,Torres,Lima,cliente039@correo.pe,2024-04-04
+40,José,García,Cusco,cliente040@correo.pe,2025-09-11
+41,Valeria,Quispe,Arequipa,cliente041@correo.pe,2026-02-18
+42,Andrés,Mendoza,Trujillo,cliente042@correo.pe,2024-07-25
+43,Camila,Rojas,Piura,cliente043@correo.pe,2025-12-05
+44,Raúl,Vargas,Huancayo,cliente044@correo.pe,2026-05-12
+45,Patricia,Salazar,Tacna,cliente045@correo.pe,2024-10-19
+46,Daniel,Pérez,Lima,cliente046@correo.pe,2025-03-26
+47,Ana,Flores,Cusco,cliente047@correo.pe,2026-08-06
+48,Luis,Ramírez,Arequipa,cliente048@correo.pe,2024-01-13
+49,María,Torres,Trujillo,cliente049@correo.pe,2025-06-20
+50,Pedro,García,Piura,cliente050@correo.pe,2026-11-27
+51,Lucía,Quispe, Huancayo ,cliente051@correo.pe,2024-04-07
+52,  Carlos  ,Mendoza,Tacna,cliente052@correo.pe,2025-09-14
+53,Elena,Rojas,Lima,cliente053@correo.pe,2026-02-21
+54,Jorge,Vargas,Cusco,cliente054@correo.pe,2024-07-01
+55,Rosa,Salazar,Arequipa,cliente055@correo.pe,2025-12-08
+56,Diego,Pérez,Trujillo,cliente056@correo.pe,2026-05-15
+57,Sofía,Flores,Piura,cliente057@correo.pe,2024-10-22
+58,Miguel,Ramírez,Huancayo,cliente058@correo.pe,2025-03-02
+59,Paola,Torres,Tacna,cliente059@correo.pe,2026-08-09
+60,José,García,Lima,cliente060@correo.pe,2024-01-16
