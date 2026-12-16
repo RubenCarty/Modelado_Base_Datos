@@ -78,5 +78,116 @@ WHERE LEN(TRIM(nombre)) <=3;
 
 --Seccion 5
 --Consulta de referencia
+SELECT idCliente,
+    UPPER(LTRIM(RTRIM(nombre))) AS NombreNomalizado,
+    LOWER(LTRIM(RTRIM(correo))) AS CorreoNormalizado,
+    LTRIM(RTRIM(ciudad)) AS CiudadLimpia
+from Cliente;
 
+--Modificacion
+SELECT idCliente,
+       nombre AS NombreOriginal,
+       UPPER(TRIM(nombre)) AS NombreNormalizado,
+       ciudad AS  CiudadOriginal,
+       TRIM(ciudad) AS CiudadLimpia
+FROM Cliente
+WHERE nombre <> TRIM(nombre) OR DATALENGTH(nombre) <> DATALENGTH(RTRIM(nombre))
+OR ciudad <> TRIM(ciudad) OR DATALENGTH(ciudad) <> DATALENGTH(RTRIM(ciudad));
 
+--Seccion 6
+--Consulta de referencia
+SELECT idProducto,
+       nombreProducto,
+       CAST(precio AS DECIMAL(12,2)) AS PrecioDecimal,
+       CONVERT(VARCHAR(20), precio) AS PrecioTexto
+FROM Producto
+
+SELECT idPedido,
+       CONVERT(VARCHAR(10),fechaPedido, 103) AS FechaDDMMYYYY
+FROM Pedido;
+
+--Modificacion
+SELECT idProducto,
+       nombreProducto,
+       CAST(precio AS DECIMAL(12,2)) AS PrecioDecimal,
+       CONVERT(VARCHAR(20), precio) AS PrecioTexto
+FROM Producto
+WHERE  precio >1000;
+
+SELECT idPedido,
+       estado,
+       CONVERT(VARCHAR(10),fechaPedido, 103) AS FechaDDMMYYYY
+FROM Pedido
+WHERE estado = 'Pendiente';
+
+--seccion 7
+--Consulta de referencia
+SELECT C.idCliente,
+       UPPER(CONCAT(LTRIM(RTRIM(C.nombre)), ' ', LTRIM(RTRIM(C.apellido)))) AS Cliente,
+       CONVERT(VARCHAR(10), C.fechaRegistro, 103)                           AS Registro,
+       DATEDIFF(DAY, C.fechaRegistro, GETDATE())                            AS DiasRegistrado
+FROM dbo.Cliente C
+WHERE EXISTS (SELECT 1
+              FROM dbo.Pedido P
+              WHERE P.idCliente = C.idCliente
+                AND P.fechaPedido >= DATEADD(DAY, -365, GETDATE()));
+
+--Modificacion
+SELECT C.idCliente,
+       UPPER(CONCAT(LTRIM(RTRIM(C.nombre)), ' ', LTRIM(RTRIM(C.apellido)))) AS Cliente,
+       CONVERT(VARCHAR(10), C.fechaRegistro, 103)                           AS Registro,
+       DATEDIFF(DAY, C.fechaRegistro, GETDATE())                            AS DiasRegistrado
+FROM dbo.Cliente C
+WHERE NOT EXISTS (SELECT 1
+                  FROM dbo.Pedido P
+                  WHERE P.idCliente = C.idCliente
+                    AND P.fechaPedido >= DATEADD(DAY, -365, GETDATE()));
+
+--Trabajo Automo
+--Replica 1
+SELECT  Pr.idProducto,
+        UPPER(Pr.nombreProducto) AS NombreProducto
+FROM Producto Pr
+WHERE Pr.idProducto IN (SELECT DP.idProducto
+                        FROM DetallePedido DP
+                        INNER JOIN dbo.Pedido Pe on Pe.idPedido = DP.idPedido
+                        WHERE YEAR(Pe.fechaPedido) = 2026)
+ORDER BY Pr.idProducto;
+
+--Replica 2
+SELECT C.idCliente,
+       CONCAT(LTRIM(RTRIM(C.nombre)), ' ', LTRIM(RTRIM(C.apellido))) AS NombreCompleto,
+       DATEDIFF(DAY, C.fechaRegistro, GETDATE()) AS DiasDesdeRegistro
+FROM dbo.Cliente C
+WHERE NOT EXISTS (SELECT 1
+                  FROM dbo.Pedido P
+                  WHERE P.idCliente = C.idCliente)
+ORDER BY C.idCliente;
+
+--Reto 01
+SELECT Pr.idProducto,
+       Pr.categoria,
+       UPPER(Pr.nombreProducto)        AS NombreProducto,
+       CONVERT(VARCHAR(20), Pr.precio) AS PrecioTexto
+FROM dbo.Producto Pr
+WHERE NOT EXISTS (SELECT 1
+                  FROM dbo.DetallePedido DP
+                           INNER JOIN dbo.Pedido Pe ON Pe.idPedido = DP.idPedido
+                  WHERE DP.idProducto = Pr.idProducto
+                    AND Pe.fechaPedido >= DATEADD(DAY, -90, GETDATE()))
+ORDER BY Pr.idProducto;
+
+--Reto 02
+SELECT C.idCliente,
+       UPPER(CONCAT(LTRIM(RTRIM(C.nombre)), ' ', LTRIM(RTRIM(C.apellido)))) AS NombreCompleto,
+       LEN(CONCAT(LTRIM(RTRIM(C.nombre)), ' ', LTRIM(RTRIM(C.apellido))))   AS LongitudNombre,
+       SUBSTRING(LTRIM(RTRIM(C.ciudad)), 1, 3)                              AS PrefijoCiudad,
+       YEAR(C.fechaRegistro)                                                AS AnioRegistro,
+       MONTH(C.fechaRegistro)                                               AS MesRegistro,
+       DATEADD(DAY, 30, C.fechaRegistro)                                    AS FechaSeguimiento,
+       CONVERT(VARCHAR(10), C.fechaRegistro, 103)                           AS FechaDDMMYYYY
+FROM dbo.Cliente C
+WHERE EXISTS (SELECT 1
+              FROM dbo.Pedido P
+              WHERE P.idCliente = C.idCliente)
+ORDER BY C.idCliente;
